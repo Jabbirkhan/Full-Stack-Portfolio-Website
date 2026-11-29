@@ -19,9 +19,13 @@ connectDB();
 
 // Middleware
 app.use(cors({
-    origin: "http://localhost:5173", // React app URL
-    credentials: true, // Allow cookies to be sent
+    origin: [
+        'http://localhost:5173', // Replace with your frontend URL
+        'http://localhost:5174' 
+    ],
+    credentials: true
 }));
+
 app.use(express.json({limit: "16kb"}));
 app.use(express.urlencoded({extended: true, limit: "16kb"}));
 app.use(express.static("public/temp"));
