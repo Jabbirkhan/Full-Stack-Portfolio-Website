@@ -269,9 +269,8 @@ const adminLogin = async (req, res) => {
 
     const options = {
       httpOnly: true,
-      // secure: true, // Uncomment this line when deploying to production with HTTPS
-      secure: false,
-      sameSite: "strict",
+      secure: true, // Uncomment this line when deploying to production with HTTPS
+      sameSite: "none",
       maxAge: 1 * 24 * 60 * 60 * 1000, // 1 day
     };
 
@@ -384,9 +383,8 @@ const adminLogout = async (req, res) => {
   try {
     res.clearCookie("portfolioAdminToken", {
       httpOnly: true,
-      // secure: true, // Uncomment this line when deploying to production with HTTPS
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
     });
     return res.status(200).json({ success: true, message: "Admin logged out successfully" });
   } catch (error) {
