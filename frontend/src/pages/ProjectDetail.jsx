@@ -69,9 +69,9 @@ const ProjectDetail = () => {
                 </div>
 
                 {/* Live Demo Link of Project */}
-                <div className="flex gap-4 flex-wrap">
+                <div className="flex gap-4 flex-wrap items-center">
                     <h3 className="text-xl md:text-2xl font-medium my-4">Live Demo:</h3>
-                    <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-lg transition-colors duration-200">
+                    <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="h-10 bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-lg transition-colors duration-200">
                         Visit Project
                     </a>
                 </div>
