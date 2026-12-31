@@ -10,11 +10,11 @@ const ProjectDetail = () => {
     const { id } = useParams();
     const { projects } = useContext(Context);
 
-    
+
     const project = useMemo(() => {
         return projects.find((p) => p._id === id);
     }, [id, projects]);
-    
+
     const parts = project.description.split("•");
     const intro = parts[0]; // intro before bullets
     const features = parts.slice(1);
@@ -70,8 +70,16 @@ const ProjectDetail = () => {
 
                 {/* Live Demo Link of Project */}
                 <div className="flex gap-4 flex-wrap items-center">
-                    <h3 className="text-xl md:text-2xl font-medium my-4">Live Demo:</h3>
-                    <a href={project.projectUrl} target="_blank" rel="noopener noreferrer" className="h-10 text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded-lg transition-colors duration-200">
+                    <h3 className="text-xl md:text-2xl font-medium my-4">
+                        Live Demo:
+                    </h3>
+
+                    <a
+                        href={project.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="h-10 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 rounded-lg transition-colors duration-200"
+                    >
                         Visit Project
                     </a>
                 </div>
