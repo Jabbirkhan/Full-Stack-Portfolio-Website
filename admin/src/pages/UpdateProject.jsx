@@ -77,7 +77,7 @@ const UpdateProject = () => {
 
             const response = await axiosInstance.patch(`/api/v1/admin/updateproject/${project._id}`, formData);
             if (response.data.success) {
-                toast.success(response.data.message);
+                toast.success(response.data.message || "Project updated successfully.");
                 setProjects((prev) => 
                 prev.map((p)=> p._id === response.data.project._id ? response.data.project : p)
                 );

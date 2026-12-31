@@ -52,7 +52,7 @@ const AddProject = () => {
 
       const response = await axiosInstance.post(`/api/v1/admin/addproject`, formData);
       if (response.data.success) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Project added successfully.");
         setProjects((prev)=>[...prev, response.data.project]);
         navigate('/projectlist');
         setImage1(false);
