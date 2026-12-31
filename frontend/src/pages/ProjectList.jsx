@@ -74,6 +74,13 @@ const ProjectList = () => {
         return <Loader />
     }
 
+    const scrollToTop = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
     return (
         <div className="bg-[#0f172a] text-white min-h-screen px-4 py-10">
 
@@ -101,6 +108,7 @@ const ProjectList = () => {
                         return (
                             <Link
                                 to={`/projects/${project._id}`}
+                                onClick={scrollToTop}
                                 key={index}
                                 className="group block cursor-pointer"
                             >
