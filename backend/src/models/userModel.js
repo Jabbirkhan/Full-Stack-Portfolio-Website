@@ -31,6 +31,7 @@ const userSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
+    // For email verification and password reset
     verifyOtp: {
         type: String,
         default: ''
@@ -39,6 +40,7 @@ const userSchema = new mongoose.Schema({
         type: Date,
         default: null
     },
+    // For password reset
     verifyResetOtp: {
         type: String,
         default: ''

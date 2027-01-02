@@ -3,8 +3,9 @@ import validator from "validator";
 import jwt from "jsonwebtoken";
 import { User } from "../models/userModel.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
-import transporter from "../config/nodeMailer.js";
+// import transporter from "../config/nodeMailer.js";
 import oAuthHandler from "../utils/oauthHandler.js";
+import sendEmail from "../utils/sendEmail.js";
 
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"; // Replace with your frontend URL
 
@@ -255,14 +256,35 @@ const sendContactMessage = async (req, res) => {
         .json({ success: false, message: "Account is not verified" });
     }
 
-    const emailOption = {
-      from: user.email,
-      to: process.env.ADMIN_EMAIL,
-      subject: subject,
-      text: `From ${name}, ${message}`,
-    };
+    // const emailOption = {
+    //   from: user.email,
+    //   to: process.env.ADMIN_EMAIL,
+    //   subject: subject,
+    //   text: `From ${name}, ${message}`,
+    // };
 
-    await transporter.sendMail(emailOption);
+    // await transporter.sendMail(emailOption);
+
+    await sendEmail({
+            to: process.env.ADMIN_EMAIL,
+            subject: `Contact Message: ${subject}`,
+            text: `
+                You have received a new contact message.
+
+                Name: ${name}
+                Email: ${user.email}
+
+                Subject: ${subject}
+
+                Message:
+                ${message}
+            `,
+            replyTo: {
+                email: user.email,
+                name: name,
+            },
+        });
+
 
     return res
       .status(200)
@@ -295,14 +317,21 @@ const sendVerifyEmailOtp = async (req, res) => {
     user.verifyOtpExpiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
     await user.save();
 
-    const emailOption = {
-      from: process.env.SENDER_EMAIL,
-      to: user.email,
-      subject: "Verification email from LMS",
-      text: `Your OTP for email verification is ${otp}`,
-    };
+    // const emailOption = {
+    //   from: process.env.SENDER_EMAIL,
+    //   to: user.email,
+    //   subject: "Verification email from LMS",
+    //   text: `Your OTP for email verification is ${otp}`,
+    // };
 
-    await transporter.sendMail(emailOption);
+    // await transporter.sendMail(emailOption);
+
+    // Send OTP through Brevo API
+    await sendEmail({
+        to: user.email,
+        subject: "Verification email from LMS",
+        text: `Your OTP for email verification is ${otp}. This OTP expires in 5 minutes.`,
+    });
 
     return res
       .status(200)
@@ -364,14 +393,21 @@ const sendResetPasswordOtp = async (req, res) => {
     user.resetOtpExpiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
     await user.save();
 
-    const emailOption = {
-      from: process.env.SENDER_EMAIL,
-      to: user.email,
-      subject: "Reset password OTP from LMS",
-      text: `Your OTP for reset password is this ${otp}`,
-    };
+    // const emailOption = {
+    //   from: process.env.SENDER_EMAIL,
+    //   to: user.email,
+    //   subject: "Reset password OTP from LMS",
+    //   text: `Your OTP for reset password is this ${otp}`,
+    // };
 
-    await transporter.sendMail(emailOption);
+    // await transporter.sendMail(emailOption);
+
+    // Send OTP through Brevo API
+    await sendEmail({
+        to: user.email,
+        subject: "Reset Password OTP - Food Delivery",
+        text: `Your password reset OTP is ${otp}. This OTP expires in 5 minutes.`,
+    });
 
     return res
       .status(200)
